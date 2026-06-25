@@ -18,7 +18,7 @@
     - In week5 homework, this function was named "make_min_city_dict". However, this name is so confusing that I changed this to "make_distances_sorted_dict". 
 
     - What the function does has not changed.
-- ### greedy(city_distances) : Take city_distances, a cities' list made in make_distances_sorted_dict(), as an argument.
+- ### greedy(city_distances) :
     - Take city_distances, a cities' list made in make_distances_sorted_dict(), and output file as arguments.
 
     - Return city path and the distance made with greedy method.
@@ -158,4 +158,4 @@
 - By deleting 'break' in the second loop in opt_2, the search scope expands, and the opt2_total becomes smaller.
 However, the final result (opt3_total) does not always become smaller. This is because results of 2-opt or 3-opt method depend on the order of the searching. When the result of opt_2() changes, the searching order in opt_3() changes.
 
-- 'TIMES' in near_opt_3() is set to 1 million. However, when it is set to 4 million, the execution time was not too long.(About 15 minutes)
+- 'TIMES' in near_opt_3() is set to 1 million. However, when it is set to 4 million, the execution time was not too long.(About 15 minutes) The result becomes smaller by about 500. 
