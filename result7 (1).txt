@@ -342,4 +342,7 @@ Finished 3-opt!!
 
 best_total:82022.66543588361
 
-Finished writing!! // この時点で2-optを入れた
+Finished writing!! // この時点で(途中で切る普通の)2-optを入れた
+
+
+// 全探索を頑張る2-optに変更->84537.26で微妙

@@ -47,7 +47,7 @@ def make_distances_sorted_dict(cities):
     
     
 # ある点から一番近い点を追っていく（一度行った場所は行かない）、貪欲法    
-def greedy(city_distances,w_file): 
+def greedy(city_distances): 
     
     best_total = float('inf')
     best_path = []
@@ -315,14 +315,14 @@ def opt_2(city_distances,old_path): # 2_optを施したpathとtotalを返す
 import sys
 args = sys.argv
 cities = read_input(args[1])
-distances_dict  = make_distances_sorted_dict(cities) 
+city_distances  = make_distances_sorted_dict(cities) 
 
 # greedyを実行
-greedy(distances_dict,args[2])
+greedy_path,greedy_total = greedy(city_distances)
 
 
  # 2_optを実行
-opt2_path,opt2_total = opt_2(city_distances,path)
+opt2_path,opt2_total = opt_2(city_distances,greedy_path)
 print("Finished 2-opt!!")
 print(f"opt2_total : {opt2_total}")
 
@@ -337,7 +337,7 @@ print(f"best_total:{best_total}")
 
 print(f"\nbest_total:{best_total}")
 
-with open(w_file,"w") as fw:
+with open(args[2],"w") as fw:
     fw.write("index\n")
     fw.write("\n".join(map(str, best_path)) + "\n") 
     print(f"\nFinished writing!!")
