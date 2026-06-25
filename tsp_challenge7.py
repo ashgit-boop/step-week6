@@ -4,6 +4,7 @@
 ### 1つのランダムに選んだstartから貪欲法でパスを選ぶ、2-opt、3-optで改善(3-optは)
 ### 3-optは、各点に対し事前に選んだ近い候補20個の中から点を選び改善する。これを4000000回回す。
 ### 10分弱くらい
+### "tale" means "tail". 
 
 import math,copy,time ,random
 
@@ -354,6 +355,7 @@ city_distances= make_distances_sorted_dict(cities)
 greedy_path, greedy_total = greedy(city_distances)
 print("Finished greedy!!")
 print(f"greedy_total:{greedy_total}")
+
 # 2_optを実行
 opt2_path,opt2_total = opt_2(city_distances,greedy_path)
 print("Finished 2-opt!!")

@@ -4,6 +4,7 @@
 ### 1つのランダムに選んだstartから貪欲法でパスを選ぶ、2-opt、3-optで改善（それぞれ（ほぼ）全通り試す）
 ### 20分くらい
 ### 局所最適解からは逃げられない
+### "tale" means "tail". 
 
 import math,copy,time ,random
 
@@ -24,14 +25,20 @@ def read_input(filename):
 def make_distances_sorted_dict(cities):
     # 各街間の距離を保持 {..., city : {city1:dist1, city2:dist2, ... }, ...} # 同じ二組の街の距離が格納されるが、そっちの方が使い勝手がいいかもしれない
     city_distances = {} 
-
+    city_position = {}
+    
+    for city_index , city in enumerate(cities):
+        city_position[city] = city_index
+        
     for city_index, city in enumerate(cities):    
         x1 = city[0]
         y1 = city[1]
         city_distances[city_index] = {}
         
+        #for city_index, city in enumerate(cities):
         for next_city in cities:
-            next_city_index = cities.index(next_city)
+            #next_city_index = cities.index(next_city) # index()やると、この関数の計算量がO(n^3)になる
+            next_city_index = city_position[next_city]
             if city_index == next_city_index:
                 continue
             else:
@@ -43,7 +50,10 @@ def make_distances_sorted_dict(cities):
             
             # 各辞書の中身（距離）を昇順にソート             
         city_distances[city_index] = dict(sorted(city_distances[city_index].items(),key=lambda x:x[1]))
+    #print(city_distances)
+    print("Finished making city_distances!!")
     return city_distances
+    
     
     
 # ある点から一番近い点を追っていく（一度行った場所は行かない）、貪欲法    
@@ -316,10 +326,12 @@ import sys
 args = sys.argv
 cities = read_input(args[1])
 city_distances  = make_distances_sorted_dict(cities) 
+print("Finished making city_distances!!")
 
 # greedyを実行
 greedy_path,greedy_total = greedy(city_distances)
-
+print("Finished greedy!!")
+print(f"greedy_total : {greedy_total}")
 
  # 2_optを実行
 opt2_path,opt2_total = opt_2(city_distances,greedy_path)
@@ -328,7 +340,7 @@ print(f"opt2_total : {opt2_total}")
 
 # 3-optを実行
 opt3_path,opt3_total = opt_3(city_distances,opt2_path)
-
+print("Finished 3-opt!!")
 
 best_path = opt3_path
 best_total = opt3_total            
