@@ -1,3 +1,10 @@
+### No.7のためのプログラム
+
+### 1つのパスをとことん良くしていこう
+### 1つのランダムに選んだstartから貪欲法でパスを選ぶ、2-opt、3-optで改善(3-optは)
+### 3-optは、各点に対し事前に選んだ近い候補20個の中から点を選び改善する。これを4000000回回す。
+### 10分弱くらい
+
 import math,copy,time ,random
 
 # 貪欲法
@@ -14,7 +21,7 @@ def read_input(filename):
 
 
 # citiesの各間最短距離を記録 、計算量O(N^2)、空間計算量O(N^2)
-def make_min_distance_dict(cities):
+def make_distances_sorted_dict(cities):
     # 各街間の距離を保持 {..., city : {city1:dist1, city2:dist2, ... }, ...} # 同じ二組の街の距離が格納されるが、そっちの方が使い勝手がいいかもしれない
     city_distances = {} 
     city_position = {}
@@ -50,9 +57,9 @@ def make_min_distance_dict(cities):
 # ある点から一番近い点を追っていく（一度行った場所は行かない）、貪欲法    
 def greedy(city_distances): 
     
-    # startの点は全通り試さない（変わらん）
-    #start = random.randint(0,len(city_distances))
-    start = 2391
+    # startの点は全通り試さない
+    start = random.randint(0,len(city_distances))
+    #start = 2391
     print(f"start:{start}")
              
     tmp = start
@@ -102,7 +109,7 @@ def print_tour(tour):
     print(format_tour(tour))
     
 # 3-optを実装
-# No.7で全通り回すのは無理だから、headを適当にえらんでなるべく近くの辺同士で繋ぎ変えをする
+# No.7で全通り回すのは無理だから、headを適当にえらんでなるべく近くの点のをもつ辺繋ぎ変えをする
 
 def near_opt_3(city_distances,old_path):
     path = copy.copy(old_path)
@@ -111,10 +118,10 @@ def near_opt_3(city_distances,old_path):
     head_next_to_middle_path = []
     middle_next_to_tale_path = []
     tale_next_to_last_path =[]
-    TIMES = 2000000
+    TIMES = 4000000
     better = True
 
-
+    # その街から近い位置にある街top20個を選んで格納
     near_cities = make_near_cities(city_distances)
     
     #print("opt-3")
@@ -134,7 +141,7 @@ def near_opt_3(city_distances,old_path):
         head = path[head_id]
         head_next = path[head_next_id]
         
-        for middle in near_cities[head]:
+        for middle in near_cities[head]: # headに近い街top20個の中から街を選ぶ
             
             middle_id = path_position[middle]
             if middle_id <= head_next_id or middle_id == len(path)-1:
@@ -142,7 +149,7 @@ def near_opt_3(city_distances,old_path):
             middle_next_id = middle_id + 1
             middle_next = path[middle_next_id]
                 
-            for tale in near_cities[middle]:
+            for tale in near_cities[middle]: # middleに近い街top20個の中から街を選ぶ
                 tale_id = path_position[tale]
                     
                 if tale_id == len(path)-1 or tale_id <= middle_next_id:
@@ -320,9 +327,9 @@ def opt_2(city_distances,old_path): # 2_optを施したpathとtotalを返す
                 if city_distances[head][head_next] + city_distances[tale][tale_next] > city_distances[head][tale] + city_distances[head_next][tale_next]:   
                     path[head_idx+1:tale_idx+1] = reversed(path[head_idx+1:tale_idx+1])
 
-                    better = True # 繋ぎ変えたらbetterをTrueにする # ここの改善も、一番改善して距離が大きく変わるものを優先的にほどく？(でも難しい)      
+                    better = True # 繋ぎ変えたらbetterをTrueにする
                     #assert len(set(path)) == length - 1 
-                    break
+                    #break # breakを消してみた
                 
     #print(f"path:{path}")               
     for src in range(len(path)-1):
@@ -341,18 +348,7 @@ args = sys.argv
 
 
 cities = read_input(args[1])
-city_distances= make_min_distance_dict(cities) 
-#print(min_distances_dict)
-#print(min_distances_dict[156])
-
-#for i in city_distances:
-    #for j in city_distances:
-        #if i== j:
-            #continue
-        #if abs(city_distances[i][j] - city_distances[j][i]) > 1e-9:
-            #print(i, j)
-            #print(city_distances[i][j], city_distances[j][i])
-            #raise SystemExit
+city_distances= make_distances_sorted_dict(cities) 
       
 # greedyを実行        
 greedy_path, greedy_total = greedy(city_distances)

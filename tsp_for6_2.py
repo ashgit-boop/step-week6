@@ -1,8 +1,8 @@
 ### No.6のためのプログラム
 
-### １つのpathをとことんよくしていこう
+### 1つのpathをとことんよくしていこう
 ### 1つのランダムに選んだstartから貪欲法でパスを選ぶ、2-opt、3-optで改善（それぞれ（ほぼ）全通り試す）
-### 30分くらい
+### 20分くらい
 ### 局所最適解からは逃げられない
 
 import math,copy,time ,random
@@ -10,8 +10,7 @@ import math,copy,time ,random
 # 貪欲法
 # 繋ぎ変える（向きに注意）
 
-## start = 1373で決め打ち3-opt
-## 3-optのfor文のlen(path)を短くするか、head_id,middle_id,tale_idをランダム生成して当たっていく?
+
 
 def read_input(filename):
     with open(filename) as f:
@@ -22,7 +21,7 @@ def read_input(filename):
         return cities
 
 # citiesの各間最短距離を記録 、計算量O(N^2)、空間計算量O(N^2)
-def make_min_distance_dict(cities):
+def make_distances_sorted_dict(cities):
     # 各街間の距離を保持 {..., city : {city1:dist1, city2:dist2, ... }, ...} # 同じ二組の街の距離が格納されるが、そっちの方が使い勝手がいいかもしれない
     city_distances = {} 
 
@@ -54,72 +53,49 @@ def greedy(city_distances,w_file):
     best_path = []
     #start_time = time.time()
     
-    while 1:
-        #start = random.randint(0,len(city_distances))
-        start = 1373
-        print(f"start:{start}")
+    #while 1:
+    start = random.randint(0,len(city_distances))
+    #start = 1373
+    print(f"start:{start}")
              
-        tmp = start
-        path = []
+    tmp = start
+    path = []
 
-        total = 0 # tmpから始まった時の道のりの総距離
-        visited = {}   # 行った点は番号で記録 {number:True}
-        for cnt in range(len(city_distances)):
-            tmp_city_distances_list = list(city_distances[tmp].items())
+    total = 0 # tmpから始まった時の道のりの総距離
+    visited = {}   # 行った点は番号で記録 {number:True}
+    for cnt in range(len(city_distances)):
+        tmp_city_distances_list = list(city_distances[tmp].items())
 
-            visited[tmp] = True
+        visited[tmp] = True
             
-            # nextはtmpから最小距離の点
-            next = tmp_city_distances_list[0][0]
+        # nextはtmpから最小距離の点
+        next = tmp_city_distances_list[0][0]
         
-            if next not in visited:
-                total += tmp_city_distances_list[0][1]
-                tmp = next
+        if next not in visited:
+            total += tmp_city_distances_list[0][1]
+            tmp = next
         
-            else: # 最小の点にすでに訪れていた時
-                # このfor文の中でvisitedに入っていないnextが見つからなかったときは終わり
+        else: # 最小の点にすでに訪れていた時
+            # このfor文の中でvisitedに入っていないnextが見つからなかったときは終わり
 
-                # 距離が一番近い点ではない点に移動する
-                for idx in range(1,len(city_distances)-1): # len(city_distance)のままだと、tmp以外の点はlen(city_distance)-1こしかないからout_of_indexを食らう
-                    next = tmp_city_distances_list[idx][0]
+            # 距離が一番近い点ではない点に移動する
+            for idx in range(1,len(city_distances)-1): # len(city_distance)のままだと、tmp以外の点はlen(city_distance)-1こしかないからout_of_indexを食らう
+                next = tmp_city_distances_list[idx][0]
                 
-                    if next not in visited: 
+                if next not in visited: 
                        
-                        total += tmp_city_distances_list[idx][1]
-                        tmp = next
-                        break
+                    total += tmp_city_distances_list[idx][1]
+                    tmp = next
+                    break
                 
-                    else: # 
-                        continue                 
+                else: # 
+                    continue                 
                     
-        # 最後にゴールからスタートに戻ってくるときの距離を足す
-        total += city_distances[tmp][start]
-        path = list(visited.keys()) + [start]
+    # 最後にゴールからスタートに戻ってくるときの距離を足す
+    total += city_distances[tmp][start]
+    path = list(visited.keys()) + [start]
         
-        # 2_optを実行
-        opt2_path,opt2_total = opt_2(city_distances,path)
-        print("Finished 2-opt!!")
-        print(f"op2_total : {opt2_total}")
-        opt3_path,opt3_total = opt_3(city_distances,opt2_path)
-        
-        total = opt3_total
-            
-        if best_total > total:
-            best_path = opt3_path
-            best_total = total            
-    
-        print(f"best_total:{best_total}")
-
-        if start == start:
-            break
-
-    print(f"\nbest_total:{best_total}")       
-    with open(w_file,"w") as fw:
-        fw.write("index\n")
-        fw.write("\n".join(map(str, best_path)) + "\n") 
-        print(f"\nFinished writing!!")
-        
-        return #best_path
+    return path,total
 
 
 # 道順を出力するときのフォーマットを整える
@@ -139,7 +115,6 @@ def opt_3(city_distances,old_path):
     head_next_to_middle_path = []
     middle_next_to_tale_path = []
     tale_next_to_last_path =[]
-   # STOP = 100
     
     print("opt-3")
     
@@ -266,7 +241,6 @@ def opt_3(city_distances,old_path):
                     path[head_id+1:] = middle_next_to_tale_path +  head_next_to_middle_path + tale_next_to_last_path
 
 
-                    
                 # head,head_nextの値も更新
                 head = path[head_id]
                 head_next = path[head_next_id]
@@ -326,10 +300,9 @@ def opt_2(city_distances,old_path): # 2_optを施したpathとtotalを返す
                     better = True # 繋ぎ変えたらbetterをTrueにする # ここの改善も、一番改善して距離が大きく変わるものを優先的にほどく？(でも難しい)      
                     assert len(set(path)) == length - 1 
                     #break
-        #tsp_for6_2.pyではここを改造して探索範囲を広げました。(while条件betterが実質あまり関係ない)    
-                #if tale_idx == len(path)-2 and head_idx == len(path)-3:
-                    #better = False
-        #better = False            
+        #tsp_for6_2.pyではここを改造して(breakを消して)探索範囲を広げました。
+        # だからと言って、必ずしも良い結果が出るとは限らなかった（optは結局探索順）
+
                     #assert len(set(path)) == length - 1 
                    
     for src in range(len(path)-1):
@@ -337,17 +310,34 @@ def opt_2(city_distances,old_path): # 2_optを施したpathとtotalを返す
             
     return path,opt2_total 
     
-   # python3 TSP2.py inputfile outputfile
+
+
 import sys
 args = sys.argv
 cities = read_input(args[1])
-min_distances_dict  = make_min_distance_dict(cities) 
+distances_dict  = make_distances_sorted_dict(cities) 
+
+# greedyを実行
+greedy(distances_dict,args[2])
 
 
-greedy(min_distances_dict,args[2])
-#print(math.sqrt(4))
+ # 2_optを実行
+opt2_path,opt2_total = opt_2(city_distances,path)
+print("Finished 2-opt!!")
+print(f"opt2_total : {opt2_total}")
+
+# 3-optを実行
+opt3_path,opt3_total = opt_3(city_distances,opt2_path)
 
 
-### No.6
+best_path = opt3_path
+best_total = opt3_total            
+    
+print(f"best_total:{best_total}")
 
-### start = 1373固定で3つ目の3-optのfor文で一度見つかったらbreakする方式 : best_total = 40987.614731676484 output_6_1.csv
+print(f"\nbest_total:{best_total}")
+
+with open(w_file,"w") as fw:
+    fw.write("index\n")
+    fw.write("\n".join(map(str, best_path)) + "\n") 
+    print(f"\nFinished writing!!")
