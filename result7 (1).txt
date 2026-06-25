@@ -1,0 +1,345 @@
+PS C:\Users\k-sud\google-step-tsp> python3 3-opt2_for7.py input_6.csv output_6_4.csv
+Finished making city_distances!!
+start:1671
+Finished greedy!!
+greedy_total:49751.993331362246
+Finished 2-opt!!
+2-opt_total:42476.24626153336
+Finished 3-opt!!
+3-opt_total:41820.19128345014
+
+best_total:41820.19128345014
+
+Finished writing!!
+
+
+
+PS C:\Users\k-sud\google-step-tsp> python3 3-opt2_for7.py input_7.csv output_7.csv  
+Finished making city_distances!!
+start:7430
+Finished greedy!!
+Finished 2-opt!!
+
+best_total:84239.9633826643
+
+Finished writing!!
+
+Finished making city_distances!!
+start:4719
+Finished greedy!!
+Finished 2-opt!!
+Finished 3-opt!!
+
+best_total:84169.3369232983
+
+Finished writing!!
+
+
+C:\Users\k-sud\google-step-tsp> python3 3-opt2_for7.py input_7.csv output_7.csv  
+Finished making city_distances!!
+start:3822
+Finished greedy!!
+greedy_total:97738.01133145281
+Finished 2-opt!!
+2-opt_total:84298.84488293795
+Finished 3-opt!!
+3-opt_total:83380.9668884976
+
+best_total:83380.9668884976
+
+Finished writing!!
+
+
+Finished making city_distances!!
+start:1470
+Finished greedy!!
+greedy_total:95905.51250727604
+Finished 2-opt!!
+2-opt_total:84196.40422067074
+Finished 3-opt!!
+3-opt_total:83452.42713252718
+
+best_total:83452.42713252718
+
+Finished writing!!
+
+
+Finished making city_distances!!
+start:2032
+Finished greedy!!
+greedy_total:96233.08524845714
+Finished 2-opt!!
+2-opt_total:84240.67131247815
+Finished 3-opt!!
+3-opt_total:83774.32282537606
+
+best_total:83774.32282537606
+
+Finished writing!!
+
+
+
+Finished making city_distances!!
+start:3229
+Finished greedy!!
+greedy_total:96213.1683265226
+Finished 2-opt!!
+2-opt_total:84223.0853788247
+Finished 3-opt!!
+3-opt_total:83524.60306368626
+
+best_total:83524.60306368626
+
+Finished writing!!
+
+
+Finished making city_distances!!
+start:4551
+Finished greedy!!
+greedy_total:96406.692720716
+Finished 2-opt!!
+2-opt_total:84019.94397988931
+Finished 3-opt!!
+3-opt_total:83210.83156679533
+
+best_total:83210.83156679533
+
+Finished writing!!
+
+
+
+Finished making city_distances!!
+start:5695
+Finished greedy!!
+greedy_total:97172.94330332048
+Finished 2-opt!!
+2-opt_total:84231.63083084233
+Finished 3-opt!!
+3-opt_total:83358.56327522545
+
+best_total:83358.56327522545
+
+Finished writing!!
+
+
+
+Finished making city_distances!!
+start:4139
+Finished greedy!!
+greedy_total:97960.36241480551
+Finished 2-opt!!
+2-opt_total:84362.86056788536
+Finished 3-opt!!
+3-opt_total:83481.49263263424
+
+best_total:83481.49263263424
+
+Finished writing!!
+
+
+
+Finished making city_distances!!
+start:7891
+Finished greedy!!
+greedy_total:97284.16343686466
+Finished 2-opt!!
+2-opt_total:84049.90101450852
+Finished 3-opt!!
+3-opt_total:83188.22396145859
+
+best_total:83188.22396145859
+
+Finished writing!!
+
+
+Finished making city_distances!!
+start:3695
+Finished greedy!!
+greedy_total:96704.74236604001
+Finished 2-opt!!
+2-opt_total:84279.48272950598
+Finished 3-opt!!
+3-opt_total:83232.80280056884
+
+best_total:83232.80280056884
+
+Finished writing!!
+
+
+
+Finished making city_distances!!
+start:3610
+Finished greedy!!
+greedy_total:96653.16687820516
+Finished 2-opt!!
+2-opt_total:84287.21177236667
+Finished 3-opt!!
+3-opt_total:83275.58789987107
+
+best_total:83275.58789987107
+
+Finished writing!
+
+
+Finished making city_distances!!
+start:7761
+Finished greedy!!
+greedy_total:97343.2612231343
+Finished 2-opt!!
+2-opt_total:84237.1835149836
+Finished 3-opt!!
+3-opt_total:83320.42550086297
+
+best_total:83320.42550086297
+
+Finished writing!!
+
+
+
+Finished making city_distances!!
+start:7799
+Finished greedy!!
+greedy_total:96551.5029618833
+Finished 2-opt!!
+2-opt_total:84170.33932487019
+Finished 3-opt!!
+3-opt_total:83310.95183726624
+
+best_total:83310.95183726624
+
+Finished writing!!
+
+
+
+
+Finished making city_distances!!
+start:7066
+Finished greedy!!
+greedy_total:96959.55169841861
+Finished 2-opt!!
+2-opt_total:84066.51953195417
+Finished 3-opt!!
+3-opt_total:83302.4162261104
+
+best_total:83302.4162261104
+
+Finished writing!!
+
+
+
+Finished making city_distances!!
+start:2975
+Finished greedy!!
+greedy_total:96552.26772550415
+Finished 2-opt!!
+2-opt_total:84296.66478056648
+Finished 3-opt!!
+3-opt_total:83284.85928746623
+
+best_total:83284.85928746623
+
+Finished writing!!
+
+
+
+Finished making city_distances!!
+start:1856
+Finished greedy!!
+greedy_total:98611.61628062758
+Finished 2-opt!!
+2-opt_total:84463.23948685837
+Finished 3-opt!!
+3-opt_total:83317.20021739104
+
+best_total:83317.20021739104
+
+Finished writing!!
+
+
+
+
+Finished making city_distances!!
+start:2391
+Finished greedy!!
+greedy_total:95982.33023011069
+Finished 2-opt!!
+2-opt_total:83722.84825996197
+Finished 3-opt!!
+3-opt_total:82605.26068544545
+
+best_total:82605.26068544545
+
+Finished writing!!
+
+
+
+Finished making city_distances!!
+start:6949
+Finished greedy!!
+greedy_total:95839.71115048823
+Finished 2-opt!!
+2-opt_total:84260.36284379913
+Finished 3-opt!!
+3-opt_total:82863.30749856932
+
+best_total:82863.30749856932
+
+Finished writing!!
+
+
+Finished making city_distances!!
+start:929
+Finished greedy!!
+greedy_total:97220.32502336206
+Finished 2-opt!!
+2-opt_total:84088.61376732758
+Finished 3-opt!!
+3-opt_total:82975.23137169036
+
+best_total:82975.23137169036
+
+Finished writing!!
+e160:step g2520518$ python3 3-opt3_for7.py input_7.csv output_7.csv
+Finished making city_distances!!
+start:1111
+Finished greedy!!
+greedy_total:97070.04280403428
+Finished 2-opt!!
+2-opt_total:84302.63735378001
+Finished 3-opt!!
+3-opt_total:83027.06468925269
+
+best_total:83027.06468925269
+
+Finished writing!!
+
+
+
+
+PS C:\Users\k-sud\step-week6> python3 3-opt4_for7.py input_7.csv output_7_1.csv
+Finished making city_distances!!
+start:2391
+Finished greedy!!
+greedy_total:95982.33023011069
+Finished 3-opt!!
+3-opt_total:82316.30175654394
+
+best_total:82316.30175654394
+
+Finished writing!! // この時点では2-optは入れていなかった
+
+
+
+PS C:\Users\k-sud\step-week6> python3 3-opt4_for7.py input_7.csv output_7_1.csv
+Finished making city_distances!!
+start:2391
+Finished greedy!!
+greedy_total:95982.33023011069
+Finished 2-opt!!
+2-opt_total:83722.84825996197
+Finished 3-opt!!
+3-opt_total:82022.66543588361
+
+best_total:82022.66543588361
+
+Finished writing!! // この時点で2-optを入れた

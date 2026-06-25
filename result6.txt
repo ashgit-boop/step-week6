@@ -1,0 +1,8 @@
+ C:\Users\k-sud\step-week6> python3 tsp_for6_3.py input_6.csv output_6_1.csv
+Finished 2-opt!!
+op2_total : 42082.289588813
+best_total:41099.10899261003
+
+best_total:41099.10899261003
+
+Finished writing!!
